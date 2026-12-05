@@ -1,0 +1,60 @@
+YU-GI-OH! DECKLIST VIEWER
+
+Requirements
+  Python 3.9 or newer and Pillow with WebP support.
+  Set up a virtual environment outside the published site, for example:
+
+    python3 -m venv /tmp/yugioh-card-sync
+    /tmp/yugioh-card-sync/bin/python -m pip install Pillow
+
+Adding a decklist
+  Place the original export under assets/yugioh/decklists/. Create that
+  directory if needed. Keep the .ydk extension lowercase.
+
+  Add a marker to each language's HTML in the archetype content module.
+  The heading is ordinary article content and can be translated.
+  Both language versions can use the same path.
+
+    <section>
+      <h2>Sample Decklist</h2>
+      <div data-decklist="assets/yugioh/decklists/example.ydk"></div>
+    </section>
+
+  Repeat the marker wherever another viewer belongs. Each has its own
+  controls and preview. The displayed card data is in English.
+
+Synchronizing the card database
+  From the Personal repository root, run:
+
+    /tmp/yugioh-card-sync/bin/python tools/sync_yugioh_cards.py
+
+  Use --decklists and --cards to work in other directories. For example,
+  they can point to temporary input and output directories. Run one
+  synchronization at a time per card directory.
+
+  The utility accepts standard positive decimal passcodes of up to
+  eight digits. It keeps valid rows when a file contains malformed
+  lines, writes the assets it successfully retrieved, and exits
+  with status 1 when it reports issues. Rerun after correcting the
+  reported issues. Existing valid WebP files and card records are
+  reused. To refresh previously synchronized metadata, remove that
+  card's record and its alias entries from index.json before rerunning
+  the utility.
+
+  Serve the repository over HTTP for local browser testing:
+
+    python3 -m http.server 8000
+
+  Use the site's usual language selector and Yu-Gi-Oh! route. The
+  viewer fetches the original YDK, shared JSON, and WebP files from the
+  same site. No Python process is needed on GitHub Pages.
+
+Asset review and credits
+  Review redistribution permissions before committing or publishing
+  downloaded card images and text. The database starts empty.
+
+  Thanks to Yeet195 for DeckParser, which served as a design reference.
+  https://github.com/Yeet195/DeckParser
+
+  The maintainer utility retrieves data from YGOPRODeck.
+  https://ygoprodeck.com/api-guide/

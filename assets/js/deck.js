@@ -25,6 +25,16 @@ export function renderDeckArticle(deck, labels, language) {
   body.innerHTML = deck[language];
   article.append(body);
 
+  const decklistSlots = [...body.querySelectorAll("[data-decklist]")];
+  if (decklistSlots.length) {
+    import("./deck-viewer.js").then(({ mountDeckViewer }) => {
+      // A route change may have replaced this article while the module loaded.
+      if (article.isConnected) {
+        for (const slot of decklistSlots) mountDeckViewer(slot, language);
+      }
+    }).catch(error => console.warn("Deck viewer could not be loaded.", error));
+  }
+
   // Reuse Travel's accessible dialog for every linked image in the article.
   const imageLinks = [...body.querySelectorAll("figure a")]
     .filter(link => link.querySelector("img"));

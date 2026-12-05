@@ -1046,7 +1046,7 @@ body:has(.travel-viewer[open]) {
   margin: 2rem 0;
 }
 
-.deck-body figure a {
+.deck-body figure a:has(img) {
   display: block;
   cursor: zoom-in;
 }

@@ -1,10 +1,7 @@
 // LAVAL ARTICLE — edit the English and Italian HTML below.
 // Add ordinary <p>, <h3>, <section> and <figure> elements in any order.
-// Decklist images inside links automatically use the shared image viewer.
+// Elements with data-decklist load the shared decklist viewer.
 // These templates are trusted, local editorial HTML; never insert user input here.
-
-// Replace the sample image path here; both languages share the same original.
-const decklistImage = "assets/images/yugioh/decklists/LavalOTK.png";
 
 export default {
   id: "laval",
@@ -30,12 +27,8 @@ export default {
     <section>
       <h2>Sample Decklist</h2>
       <figure>
-        <a href="${decklistImage}">
-          <img src="${decklistImage}" width="1162" height="1306"
-               alt="Sample Laval decklist, including Main, Side and Extra Decks."
-               decoding="async">
-        </a>
-        <figcaption>Laval · Fire Water. Select the image to enlarge it.</figcaption>
+          <div data-decklist="assets/yugioh/decklists/LavalOTK.ydk"></div>
+        <figcaption>Laval · Fire Water.</figcaption>
       </figure>
     </section>
 
@@ -80,12 +73,8 @@ export default {
     <section>
       <h2>Lista d'esempio</h2>
       <figure>
-        <a href="${decklistImage}">
-          <img src="${decklistImage}" width="1162" height="1306"
-               alt="Lista d’esempio Laval, con Main Deck, Side Deck ed Extra Deck."
-               decoding="async">
-        </a>
-        <figcaption>Laval · Fire Water. Seleziona l’immagine per ingrandirla.</figcaption>
+          <div data-decklist="assets/yugioh/decklists/LavalOTK.ydk"></div>
+        <figcaption>Laval · Fire Water.</figcaption>
       </figure>
     </section>
 

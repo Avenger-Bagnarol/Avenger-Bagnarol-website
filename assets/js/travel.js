@@ -168,6 +168,24 @@ export function renderTravel(content, language, destinationId) {
   });
   fragment.append(tabs);
 
+  // Destinations can feature their opening gallery photo on the Travel landing page.
+  if (!destinationId) {
+    for (const item of content.destinations.filter(item => item.showPreview)) {
+      const photo = item.photos[0];
+      const preview = createElement("a", "travel-preview");
+      preview.href = `#travel/${item.id}`;
+
+      const image = createElement("img");
+      image.src = item.directory + photo.thumbnail;
+      image.alt = photo.alt[language];
+      image.width = photo.width;
+      image.height = photo.height;
+      image.decoding = "async";
+      preview.append(image, createElement("span", "", item.title[language]));
+      fragment.append(preview);
+    }
+  }
+
   const panel = createElement("section", "travel-destination");
   panel.id = "travel-destination";
   panel.setAttribute("role", "tabpanel");

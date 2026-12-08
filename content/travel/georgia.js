@@ -22,8 +22,8 @@ export default {
   directory: "assets/images/travel/Georgia/",
   title: { en: "Georgia", it: "Georgia" },
   description: {
-    en: "A few scenes from my travels in Georgia, from the streets of Tbilisi to the Caucasus mountains and the Black Sea.",
-    it: "Qualche scorcio del mio viaggio in Georgia, dalle strade di Tbilisi alle montagne del Caucaso e al Mar Nero.",
+    en: "If I had to pick a word to represent Georgia, it would be «Solemn»: the monuments, cathedrals, and monasteries that the capital Tbilisi and the Kazbegi region offer struk me as formal, almost magical, landmarks to wander around. I felt completely absorbed. I left a rainy Tbilisi for Batumi, the Las Vegas of the Black Sea, and it did not disappoint. I needed some days to chill after heavy sightseeing, and the shores of the Black Sea offered me the rest I deserved. I religiously avoided casinos or random parties, opting to spend the evenings walking around the pebbly beach, and sitting among other lonely travelers, couples, and groups of friends while staring at the dark water. Those moments felt solemn, too.",
+    it: "Se dovessi scegliere una parola per rappresentare la Georgia, sarebbe «Solenne»: i monumenti, le cattedrali e i monasteri che la capitale Tbilisi e la regione di Kazbegi offrono ai visitatori mi sono parsi luoghi austeri, quasi magici, tra cui perdermi. Mi sono sentito completamente immerso nella loro atmosfera. Ho lasciato una piovosa Tbilisi alla volta di Batumi, la Las Vegas del Mar Nero, che non ha deluso le mie aspettative. Avevo bisogno di qualche giorno di relax dopo le intense giornate di visite, e le rive del Mar Nero mi hanno offerto il meritato riposo. Ho religiosamente evitato casinò e feste improvvisate, preferendo trascorrere le serate passeggiando lungo la spiaggia di ciottoli e sedendomi tra altri viaggiatori solitari, coppie e gruppi di amici, contemplando le acque scure del mare. Anche quei momenti avevano qualcosa di solenne.",
   },
   photos: [
     // Tbilisi

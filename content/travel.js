@@ -1,6 +1,7 @@
 import armenia from "./travel/armenia.js";
 import georgia from "./travel/georgia.js";
 import japan from "./travel/japan.js";
+import uzbekistan from "./travel/uzbekistan.js";
 
 // ADD DESTINATIONS HERE: create a content file modelled on travel/armenia.js,
 // import it above, and add it to this list. The first destination is the default.
@@ -9,6 +10,7 @@ const destinations = [
   armenia,
   georgia,
   japan,
+  uzbekistan,
 ];
 
 export default {
